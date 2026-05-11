@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { Brain, Database, FileText, ArrowRight, Sparkles, GitBranch, Activity, Lock, Workflow, BarChart3 } from "lucide-react";
 import { Section } from "@/components/section";
+import { DataMaturityAssessment } from "@/components/data-maturity-assessment";
 
 export const Route = createFileRoute("/services/")({
   head: () => ({
@@ -66,7 +67,7 @@ function ServicesPage() {
       >
         <div className="grid md:grid-cols-3 gap-3">
           {pillars.map((p) => (
-            <a key={p.id} href={`#${p.id}`} className="rounded-xl glass p-5 hover:bg-white/[0.06] transition-all flex items-center gap-3">
+            <Link key={p.id} to={p.href} className="rounded-xl glass p-5 hover:bg-white/[0.06] transition-all flex items-center gap-3">
               <div className="h-9 w-9 rounded-md bg-gradient-cyber flex items-center justify-center text-primary-foreground">
                 <p.icon size={16} />
               </div>
@@ -74,7 +75,7 @@ function ServicesPage() {
                 <div className="font-display text-sm font-semibold">{p.title}</div>
                 <div className="text-xs text-muted-foreground">{p.tagline}</div>
               </div>
-            </a>
+            </Link>
           ))}
         </div>
       </Section>
@@ -95,9 +96,14 @@ function ServicesPage() {
                 </h2>
                 <p className="mt-3 text-lg text-primary">{p.tagline}</p>
                 <p className="mt-5 text-muted-foreground leading-relaxed">{p.blurb}</p>
-                <Link to="/contact" className="mt-8 inline-flex items-center gap-2 rounded-md bg-gradient-cyber px-5 py-3 text-sm font-medium text-primary-foreground shadow-glow">
-                  Discuss your use case <ArrowRight size={14} />
-                </Link>
+                <div className="mt-8 flex flex-wrap gap-3">
+                  <Link to={p.href} className="inline-flex items-center gap-2 rounded-md bg-gradient-cyber px-5 py-3 text-sm font-medium text-primary-foreground shadow-glow">
+                    Explore {p.title} <ArrowRight size={14} />
+                  </Link>
+                  <Link to="/contact" className="inline-flex items-center rounded-md glass px-5 py-3 text-sm hover:bg-white/[0.06]">
+                    Discuss your use case
+                  </Link>
+                </div>
               </div>
 
               <div className="lg:col-span-7 grid sm:grid-cols-2 gap-4">
@@ -113,6 +119,14 @@ function ServicesPage() {
           </div>
         </section>
       ))}
+
+      <Section
+        eyebrow="Data Maturity Assessment"
+        title={<>Where do you stand on the <span className="text-gradient-cyber">intelligence curve?</span></>}
+        description="Four quick questions. A personalized maturity score and the next move for your stack."
+      >
+        <DataMaturityAssessment />
+      </Section>
     </>
   );
 }
