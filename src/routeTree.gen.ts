@@ -13,12 +13,15 @@ import { Route as ServicesRouteImport } from './routes/services'
 import { Route as InsightsRouteImport } from './routes/insights'
 import { Route as IndustriesRouteImport } from './routes/industries'
 import { Route as ContactRouteImport } from './routes/contact'
+import { Route as CareersRouteImport } from './routes/careers'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ServicesIndexRouteImport } from './routes/services.index'
+import { Route as CareersIndexRouteImport } from './routes/careers.index'
 import { Route as ServicesDataEngineeringRouteImport } from './routes/services.data-engineering'
 import { Route as ServicesClmRouteImport } from './routes/services.clm'
 import { Route as ServicesAiMlRouteImport } from './routes/services.ai-ml'
+import { Route as CareersJobIdRouteImport } from './routes/careers.$jobId'
 
 const ServicesRoute = ServicesRouteImport.update({
   id: '/services',
@@ -40,6 +43,11 @@ const ContactRoute = ContactRouteImport.update({
   path: '/contact',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CareersRoute = CareersRouteImport.update({
+  id: '/careers',
+  path: '/careers',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AboutRoute = AboutRouteImport.update({
   id: '/about',
   path: '/about',
@@ -54,6 +62,11 @@ const ServicesIndexRoute = ServicesIndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => ServicesRoute,
+} as any)
+const CareersIndexRoute = CareersIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => CareersRoute,
 } as any)
 const ServicesDataEngineeringRoute = ServicesDataEngineeringRouteImport.update({
   id: '/data-engineering',
@@ -70,17 +83,25 @@ const ServicesAiMlRoute = ServicesAiMlRouteImport.update({
   path: '/ai-ml',
   getParentRoute: () => ServicesRoute,
 } as any)
+const CareersJobIdRoute = CareersJobIdRouteImport.update({
+  id: '/$jobId',
+  path: '/$jobId',
+  getParentRoute: () => CareersRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/careers': typeof CareersRouteWithChildren
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
   '/insights': typeof InsightsRoute
   '/services': typeof ServicesRouteWithChildren
+  '/careers/$jobId': typeof CareersJobIdRoute
   '/services/ai-ml': typeof ServicesAiMlRoute
   '/services/clm': typeof ServicesClmRoute
   '/services/data-engineering': typeof ServicesDataEngineeringRoute
+  '/careers/': typeof CareersIndexRoute
   '/services/': typeof ServicesIndexRoute
 }
 export interface FileRoutesByTo {
@@ -89,22 +110,27 @@ export interface FileRoutesByTo {
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
   '/insights': typeof InsightsRoute
+  '/careers/$jobId': typeof CareersJobIdRoute
   '/services/ai-ml': typeof ServicesAiMlRoute
   '/services/clm': typeof ServicesClmRoute
   '/services/data-engineering': typeof ServicesDataEngineeringRoute
+  '/careers': typeof CareersIndexRoute
   '/services': typeof ServicesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
+  '/careers': typeof CareersRouteWithChildren
   '/contact': typeof ContactRoute
   '/industries': typeof IndustriesRoute
   '/insights': typeof InsightsRoute
   '/services': typeof ServicesRouteWithChildren
+  '/careers/$jobId': typeof CareersJobIdRoute
   '/services/ai-ml': typeof ServicesAiMlRoute
   '/services/clm': typeof ServicesClmRoute
   '/services/data-engineering': typeof ServicesDataEngineeringRoute
+  '/careers/': typeof CareersIndexRoute
   '/services/': typeof ServicesIndexRoute
 }
 export interface FileRouteTypes {
@@ -112,13 +138,16 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/about'
+    | '/careers'
     | '/contact'
     | '/industries'
     | '/insights'
     | '/services'
+    | '/careers/$jobId'
     | '/services/ai-ml'
     | '/services/clm'
     | '/services/data-engineering'
+    | '/careers/'
     | '/services/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -127,27 +156,33 @@ export interface FileRouteTypes {
     | '/contact'
     | '/industries'
     | '/insights'
+    | '/careers/$jobId'
     | '/services/ai-ml'
     | '/services/clm'
     | '/services/data-engineering'
+    | '/careers'
     | '/services'
   id:
     | '__root__'
     | '/'
     | '/about'
+    | '/careers'
     | '/contact'
     | '/industries'
     | '/insights'
     | '/services'
+    | '/careers/$jobId'
     | '/services/ai-ml'
     | '/services/clm'
     | '/services/data-engineering'
+    | '/careers/'
     | '/services/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AboutRoute: typeof AboutRoute
+  CareersRoute: typeof CareersRouteWithChildren
   ContactRoute: typeof ContactRoute
   IndustriesRoute: typeof IndustriesRoute
   InsightsRoute: typeof InsightsRoute
@@ -184,6 +219,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ContactRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/careers': {
+      id: '/careers'
+      path: '/careers'
+      fullPath: '/careers'
+      preLoaderRoute: typeof CareersRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/about': {
       id: '/about'
       path: '/about'
@@ -204,6 +246,13 @@ declare module '@tanstack/react-router' {
       fullPath: '/services/'
       preLoaderRoute: typeof ServicesIndexRouteImport
       parentRoute: typeof ServicesRoute
+    }
+    '/careers/': {
+      id: '/careers/'
+      path: '/'
+      fullPath: '/careers/'
+      preLoaderRoute: typeof CareersIndexRouteImport
+      parentRoute: typeof CareersRoute
     }
     '/services/data-engineering': {
       id: '/services/data-engineering'
@@ -226,8 +275,28 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ServicesAiMlRouteImport
       parentRoute: typeof ServicesRoute
     }
+    '/careers/$jobId': {
+      id: '/careers/$jobId'
+      path: '/$jobId'
+      fullPath: '/careers/$jobId'
+      preLoaderRoute: typeof CareersJobIdRouteImport
+      parentRoute: typeof CareersRoute
+    }
   }
 }
+
+interface CareersRouteChildren {
+  CareersJobIdRoute: typeof CareersJobIdRoute
+  CareersIndexRoute: typeof CareersIndexRoute
+}
+
+const CareersRouteChildren: CareersRouteChildren = {
+  CareersJobIdRoute: CareersJobIdRoute,
+  CareersIndexRoute: CareersIndexRoute,
+}
+
+const CareersRouteWithChildren =
+  CareersRoute._addFileChildren(CareersRouteChildren)
 
 interface ServicesRouteChildren {
   ServicesAiMlRoute: typeof ServicesAiMlRoute
@@ -250,6 +319,7 @@ const ServicesRouteWithChildren = ServicesRoute._addFileChildren(
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AboutRoute: AboutRoute,
+  CareersRoute: CareersRouteWithChildren,
   ContactRoute: ContactRoute,
   IndustriesRoute: IndustriesRoute,
   InsightsRoute: InsightsRoute,
