@@ -2,7 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { Brain, Database, FileText, ArrowRight, Sparkles, GitBranch, Activity, Lock, Workflow, BarChart3 } from "lucide-react";
 import { Section } from "@/components/section";
 
-export const Route = createFileRoute("/services")({
+export const Route = createFileRoute("/services/")({
   head: () => ({
     meta: [
       { title: "Services — AI, Data Engineering & CLM | Keva Systems" },
