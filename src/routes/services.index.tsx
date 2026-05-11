@@ -30,6 +30,7 @@ const pillars = [
   },
   {
     id: "data",
+    href: "/services/data-engineering" as const,
     icon: Database,
     title: "Data Engineering",
     tagline: "A single source of truth that scales with your ambition.",
@@ -42,6 +43,7 @@ const pillars = [
   },
   {
     id: "clm",
+    href: "/services/clm" as const,
     icon: FileText,
     title: "Contract Lifecycle Mgmt",
     tagline: "Turn legal documents into structured revenue intelligence.",
