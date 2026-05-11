@@ -17,6 +17,7 @@ export const Route = createFileRoute("/services/")({
 const pillars = [
   {
     id: "ai",
+    href: "/services/ai-ml" as const,
     icon: Brain,
     title: "AI / ML Excellence",
     tagline: "From prototype to production-grade intelligence.",
