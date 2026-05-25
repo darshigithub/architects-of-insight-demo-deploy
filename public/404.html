@@ -1,0 +1,16 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Redirecting…</title>
+<script>
+  // SPA fallback for GitLab Pages: inject index.html content while preserving URL
+  fetch('/architects-of-insight-demo-deploy/index.html')
+    .then((r) => r.text())
+    .then((html) => {
+      document.open();
+      document.write(html);
+      document.close();
+    })
+    .catch(() => {
+      window.location.href = '/architects-of-insight-demo-deploy/';
+    });
+</script>

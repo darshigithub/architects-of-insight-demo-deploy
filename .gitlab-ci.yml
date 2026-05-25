@@ -1,0 +1,17 @@
+image: node:20-bullseye
+
+stages:
+  - build
+
+pages:
+  stage: build
+  script:
+    - npm ci
+    - npm run build
+    - rm -rf public/* || true
+    - cp -r dist/* public/
+  artifacts:
+    paths:
+      - public
+  only:
+    - main

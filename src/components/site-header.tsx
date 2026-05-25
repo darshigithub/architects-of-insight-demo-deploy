@@ -1,6 +1,7 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useState } from "react";
 import { Menu, X, ChevronDown, Brain, Database, FileText } from "lucide-react";
+import logo from "@/assets/keva-logo.png"; 
 
 const services = [
   { to: "/services/ai-ml", label: "AI / ML Solutions", icon: Brain, desc: "Generative AI & predictive models" },
@@ -26,19 +27,31 @@ export function SiteHeader() {
   return (
     <header className="sticky top-0 z-50 glass-strong">
       <div className="mx-auto flex max-w-7xl items-center justify-between px-6 py-4">
-        <Link to="/" className="flex items-center gap-2.5 group">
-          <div className="relative h-8 w-8">
-            <div className="absolute inset-0 rounded-md bg-gradient-cyber opacity-90 group-hover:animate-pulse-glow transition-all" />
-            <div className="absolute inset-[3px] rounded-[5px] bg-background flex items-center justify-center">
-              <span className="font-display text-sm font-bold text-gradient-cyber">K</span>
+        <Link to="/" className="flex items-center shrink-0 group">
+          <div className="relative">
+
+            {/* glow effect */}
+            <div className="absolute inset-0 rounded-full bg-gradient-to-r from-cyan-500/30 to-purple-500/30 blur-xl opacity-0 group-hover:opacity-100 transition-all duration-300" />
+
+            {/* wider cylindrical logo */}
+            <div className="relative overflow-hidden rounded-full border border-white/10 shadow-xl bg-background px-2 py-1">
+
+              <img
+                src={logo}
+                alt="Keva Systems"
+                className="
+          h-11
+          w-72
+          object-cover
+          rounded-full 
+          transition-all
+          duration-300
+          group-hover:scale-105
+        "
+              />
             </div>
           </div>
-          <div className="leading-none">
-            <div className="font-display text-base font-semibold tracking-tight">Keva Systems</div>
-            <div className="text-[10px] uppercase tracking-[0.2em] text-muted-foreground">Architects of Intelligence</div>
-          </div>
         </Link>
-
         <nav className="hidden md:flex items-center gap-1">
           <Link
             to="/"
